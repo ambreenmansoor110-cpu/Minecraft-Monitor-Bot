@@ -1,0 +1,24 @@
+name: Minecraft Server Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install mcstatus
+        run: pip install mcstatus
+
+      - name: Check Minecraft Server
+        env:
+          SERVER_ADDRESS: "YOUR_SERVER_ADDRESS"
+        run: |
+          python -c "import os; from mcstatus import JavaServer; s=JavaServer.lookup(os.environ['SERVER_ADDRESS']); print('Online players:', s.status().players.online)"
